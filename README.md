@@ -42,7 +42,7 @@ The project is written in **C# using Windows Forms** and targets **.NET Framewor
 - Each digit animates independently.
 - Animation can be disabled or adjusted for different performance preferences.
 
-![Flip animation frames](docs/preview/flip-animation-frames.png)
+![Flip animation frames](docs/preview/screensaver-amber-theme3.png)
 
 ### Customizable clock
 
