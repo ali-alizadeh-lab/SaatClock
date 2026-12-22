@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2C984E3A-50CF-4F70-9A8B-4B58B5B99D12}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>SaatClock</RootNamespace>
+    <AssemblyName>SaatClock</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <LangVersion>7.3</LangVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Native\NativeMethods.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Rendering\BackgroundLayer.cs" />
+    <Compile Include="Rendering\CardSprites.cs" />
+    <Compile Include="Rendering\ClockDisplayControl.cs" />
+    <Compile Include="Rendering\ClockEngine.cs" />
+    <Compile Include="Rendering\ClockLayout.cs" />
+    <Compile Include="Rendering\ClockRenderer.cs" />
+    <Compile Include="Rendering\DateFormatter.cs" />
+    <Compile Include="Rendering\FlipMotion.cs" />
+    <Compile Include="Rendering\FontResolver.cs" />
+    <Compile Include="Rendering\FrameScheduler.cs" />
+    <Compile Include="Rendering\Gfx.cs" />
+    <Compile Include="Rendering\ImageLoader.cs" />
+    <Compile Include="ScreenSaver\PreviewHostForm.cs" />
+    <Compile Include="ScreenSaver\ScreenSaverContext.cs" />
+    <Compile Include="ScreenSaver\ScreenSaverForm.cs" />
+    <Compile Include="Settings\ClockSettings.cs" />
+    <Compile Include="Settings\SettingsStore.cs" />
+    <Compile Include="Settings\ThemePresets.cs" />
+    <Compile Include="Ui\DibSurface.cs" />
+    <Compile Include="Ui\GlassBackdrop.cs" />
+    <Compile Include="Ui\GlassWindow.cs" />
+    <Compile Include="Ui\Loc.cs" />
+    <Compile Include="Ui\SettingsForm.cs" />
+    <Compile Include="Ui\SettingsScene.cs" />
+    <Compile Include="Ui\UiCanvas.cs" />
+    <Compile Include="Ui\UiScene.cs" />
+    <Compile Include="Ui\Widgets.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="app.manifest" />
+    <None Include="Build-SCR.bat" />
+    <None Include="README.md" />
+    <None Include="README_FA.md" />
+    <None Include="LICENSE" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- Release builds also produce SaatClock.scr next to the exe (same file, different extension). -->
+  <Target Name="CreateScreenSaverFile" AfterTargets="Build" Condition=" '$(Configuration)' == 'Release' ">
+    <Copy SourceFiles="$(OutDir)SaatClock.exe" DestinationFiles="$(OutDir)SaatClock.scr" ContinueOnError="true" />
+  </Target>
+</Project>
