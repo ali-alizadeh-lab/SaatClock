@@ -1,8 +1,15 @@
-﻿# SaatClock 2.0 – flip-clock screensaver for Windows
+﻿# SaatClock 2.0.1 – flip-clock screensaver for Windows
 
 C# / Windows Forms, **.NET Framework 4.8**, Windows 10 and 11, no external dependencies.
 
 ![SaatClock screensaver preview](docs/preview/screensaver-amber-theme.png)
+
+## Maintenance update 2.0.1
+
+This maintenance release hardens UI-thread image loading, balances high-resolution timer requests,
+adds the promised frosted-glass fallback when Windows acrylic cannot be enabled, makes DIB/GDI
+resource cleanup exception-safe, and makes Release builds fail when `SaatClock.scr` cannot be produced.
+The Maximum animation mode is documented accurately as clamped to 60–144 fps.
 
 ## What is new
 
@@ -46,7 +53,7 @@ To test without installing: `SaatClock.exe /s` (run), `SaatClock.exe /c` (settin
 * **Clock** – 12/24-hour, seconds, date, Persian/Gregorian calendar, size (40–160 %), digit spacing (0–200 %), position (3×3 grid).
 * **Appearance** – 8 themes + custom, digit colour, card colour, card corner radius.
 * **Background** – type, image file, display mode, image brightness, dark overlay on/off + opacity, solid colour, *Restore default black background*.
-* **Animation** – flip on/off, speed (50–250 %), smoothness: *Efficient* (30 fps), *Balanced* (60 fps), *Maximum* (display refresh rate, highest quality).
+* **Animation** – flip on/off, speed (50–250 %), smoothness: *Efficient* (30 fps), *Balanced* (60 fps), *Maximum* (display refresh rate clamped to 60–144 fps, highest rendering quality).
 * **Display** – all monitors / primary only / selected monitor, what other monitors do (black / untouched), hide cursor, wake sensitivity, overall brightness.
 * **About** – version, active window effect, developer details, clickable GitHub profile and email, interface language (Auto / English / فارسی), and restore all defaults.
 
@@ -101,15 +108,21 @@ Native/NativeMethods.cs       all P/Invoke in one place (every wrapper fails sof
 * Multi-monitor: no cover for unused monitors, no selection. → Display settings.
 * Settings form was Persian-only, fixed size, not DPI aware. → bilingual, DPI scaled, fits the working area.
 
-## Testing performed – and what could not be tested
+## Verification status
 
-The sandbox used to write this has **no Windows**. The complete solution was compiled with the Mono C# compiler (C# 7), the renderer and the whole settings UI were rendered to images with `System.Drawing`, 4,500+ layouts and 2,000+ animation frames were stress-tested, the registry round trip was verified, and the real `/s` code path was run under a virtual display (see `docs/preview`). The Visual Studio / MSBuild build itself and the following Windows-only behaviours were **not** run, so please check them once:
+The 2.0.1 maintenance changes were reviewed statically in this pass. This environment does not
+provide Windows or MSBuild, so this exact revision has **not** been compiled or run here. The
+original development notes record earlier Mono-based rendering and stress tests; those results
+have not been independently repeated for 2.0.1.
 
-1. Build in Visual Studio (Release) – the project file lists all sources explicitly.
-2. Acrylic: the *About* page should say "Acrylic (Windows)" and the window should show a blurred desktop. If it is merely dark, set `GlassPreference=2`.
+Before publishing a release, please verify on Windows:
+
+1. Build **Release | Any CPU** in Visual Studio and confirm that both `SaatClock.exe` and
+   `SaatClock.scr` are produced.
+2. Acrylic and the frosted fallback, including the case where DWM acrylic is unavailable.
 3. Preview pane (`/p`) inside *Screen Saver Settings*.
 4. Multi-monitor and mixed-DPI setups.
-5. Frame pacing on your hardware (try *Maximum* on a high refresh rate display).
+5. Frame pacing on the target hardware, especially with *Maximum* quality.
 
 ## Limitations
 

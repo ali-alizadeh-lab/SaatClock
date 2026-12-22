@@ -81,7 +81,9 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- Release builds also produce SaatClock.scr next to the exe (same file, different extension). -->
-  <Target Name="CreateScreenSaverFile" AfterTargets="Build" Condition=" '$(Configuration)' == 'Release' ">
-    <Copy SourceFiles="$(OutDir)SaatClock.exe" DestinationFiles="$(OutDir)SaatClock.scr" ContinueOnError="true" />
+  <Target Name="CreateScreenSaverFile" AfterTargets="Build" Condition=" '$(Configuration)' == 'Release' and '$(DesignTimeBuild)' != 'true' ">
+    <Error Condition="!Exists('$(TargetPath)')" Text="SaatClock build output was not found: $(TargetPath)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(TargetDir)SaatClock.scr" />
+    <Error Condition="!Exists('$(TargetDir)SaatClock.scr')" Text="SaatClock.scr was not created in $(TargetDir)." />
   </Target>
 </Project>
