@@ -14,7 +14,7 @@
 
 A customizable flip-clock screensaver for Windows, featuring a mechanical-style flip animation, a glass-inspired settings interface, custom backgrounds, and Persian/Gregorian date support.
 
-![SaatClock screensaver preview](docs/preview/screensaver-amber-theme.png)
+![SaatClock screensaver preview](docs/preview/screensaver-amber-theme2.png)
 
 <p>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
