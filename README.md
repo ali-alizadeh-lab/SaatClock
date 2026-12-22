@@ -1,133 +1,244 @@
-﻿# SaatClock 2.0.1 – flip-clock screensaver for Windows
+# SaatClock 2.0.1
 
-C# / Windows Forms, **.NET Framework 4.8**, Windows 10 and 11, no external dependencies.
+A customizable flip-clock screensaver for Windows, featuring a mechanical-style flip animation, a glass-inspired settings interface, custom backgrounds, and Persian/Gregorian date support.
 
 ![SaatClock screensaver preview](docs/preview/screensaver-amber-theme.png)
 
-## Maintenance update 2.0.1
+<p>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6">
+  <img alt=".NET Framework 4.8" src="https://img.shields.io/badge/.NET%20Framework-4.8-512BD4">
+  <img alt="Version 2.0.1" src="https://img.shields.io/badge/Version-2.0.1-success">
+</p>
 
-This maintenance release hardens UI-thread image loading, balances high-resolution timer requests,
-adds the promised frosted-glass fallback when Windows acrylic cannot be enabled, makes DIB/GDI
-resource cleanup exception-safe, and makes Release builds fail when `SaatClock.scr` cannot be produced.
-The Maximum animation mode is documented accurately as clamped to 60–144 fps.
+**[فارسی](README_FA.md)**
 
-## What is new
+---
 
-| Area | Result |
+## Overview
+
+SaatClock is a Windows screensaver built around a customizable flip-clock display. It combines an animated mechanical-style clock with a dark, glass-inspired settings window. You can customize the clock, choose a background, adjust the animation, and select which displays should show the screensaver.
+
+The project is written in **C# using Windows Forms** and targets **.NET Framework 4.8**. It does not require third-party runtime libraries.
+
+## Features
+
+### Mechanical-style flip animation
+
+- Perspective-style flipping leaves with easing and a soft landing.
+- Dynamic shading and shadows that change during the flip.
+- Each digit animates independently.
+- Animation can be disabled or adjusted for different performance preferences.
+
+![Flip animation frames](docs/preview/flip-animation-frames.png)
+
+### Customizable clock
+
+- 12-hour or 24-hour time display.
+- Optional seconds and date.
+- Persian or Gregorian calendar.
+- Adjustable clock size, digit spacing, and screen position.
+
+### Glass-inspired settings interface
+
+- Custom dark interface with rounded corners and animated interactions.
+- Windows Acrylic, frosted-glass, and solid appearance options.
+- Live clock preview.
+- English and Persian interface, including right-to-left Persian layout.
+- Keyboard navigation.
+
+### Custom backgrounds
+
+Choose an image, a solid colour, or the default black background.
+
+Supported image formats: **JPG, JPEG, PNG, BMP, GIF, and TIFF**.
+
+Available display modes:
+
+- Fill
+- Fit
+- Stretch
+- Center
+- Tile
+
+You can also adjust image brightness and add a dark overlay with configurable opacity. The application stores the image file path rather than embedding a copy of the image. If the file is unavailable or cannot be decoded, SaatClock falls back to a plain background and reports the issue in the settings window.
+
+### Appearance and display options
+
+- Eight built-in themes plus custom colours.
+- Adjustable digit and card colours.
+- Adjustable card corner radius.
+- All displays, primary display, or a selected display.
+- Options for handling other displays.
+- Cursor visibility and exit sensitivity.
+- Overall software brightness control.
+
+### Performance
+
+- Avoids continuous full-screen repainting while the clock is idle.
+- Pre-rendered card artwork and targeted repainting.
+- Frame pacing during animation.
+- Automatic quality reduction on slower systems.
+
+### DPI and multi-monitor support
+
+SaatClock is designed to work with per-monitor DPI scaling and multi-monitor configurations, including mixed display scaling.
+
+## Screenshots
+
+The screenshots below are included in the repository:
+
+- `docs/preview/screensaver-amber-theme.png` — screensaver preview.
+- `docs/preview/flip-animation-frames.png` — flip animation sequence.
+- `docs/preview/settings-pages-fa.png` — settings interface preview.
+
+## Requirements
+
+- Windows 10 or Windows 11.
+- .NET Framework 4.8.
+- To build from source: Visual Studio with the **.NET desktop development** workload and the **.NET Framework 4.8 Developer Pack / Targeting Pack**.
+
+## Installation
+
+A prebuilt binary release is not currently provided. You can build the screensaver from source:
+
+1. Build the project using the instructions in [Build from source](#build-from-source).
+2. Locate `SaatClock.scr` in the Release output folder. The Release build is configured to copy the application executable to the `.scr` extension. Verify that the file exists after building; `Build-SCR.bat` is also provided to create it from `SaatClock.exe`.
+3. Copy `SaatClock.scr` to a permanent folder.
+4. Right-click the file and choose **Install**, or open Windows **Screen Saver Settings** and select SaatClock.
+5. Use **Settings** to configure the clock and **Preview** to test it.
+
+Keep the `.scr` file in a permanent location. Do not move or delete it after selecting it as your screensaver.
+
+## Build from source
+
+1. Clone or download this repository.
+2. Open `SaatClock.sln` in Visual Studio.
+3. Ensure the **.NET desktop development** workload and the **.NET Framework 4.8 targeting pack** are installed.
+4. Select **Release** and **Any CPU**.
+5. Build the solution (`Ctrl+Shift+B`).
+6. Check the output directory, normally `bin\Release`, for:
+   - `SaatClock.exe`
+   - `SaatClock.scr`
+
+You can also build from a Developer Command Prompt:
+
+```bat
+msbuild SaatClock.sln /p:Configuration=Release
+```
+
+If you need to create the `.scr` file manually after building, run `Build-SCR.bat` from the repository folder.
+
+## Command-line options
+
+The screensaver supports the standard Windows screensaver command-line switches:
+
+| Command | Description |
 |---|---|
-| **Flip animation** | Real mechanical leaf: perspective projection (the leaf grows as it swings toward you), gravity-style acceleration, soft landing with a tiny rebound, dynamic shading of the leaf and shadows that change with the angle on both halves, thickness highlight on the leaf edge, hinge pin notches. Every digit animates independently. See `docs/preview/flip-animation-frames.png`. |
-| **Settings window** | Completely custom dark glass UI (no default WinForms controls): acrylic / frosted glass, rounded corners, hover and slide animations, live preview with the real flip animation, keyboard navigation, English and Persian (RTL) interface. |
-| **Backgrounds** | Image (JPG, JPEG, PNG, BMP, GIF, TIFF), solid colour, or default black. Fill / Fit / Stretch / Center / Tile, brightness, dark overlay with opacity, EXIF rotation applied. Only the file *path* is stored. A missing or broken file falls back to a plain background and tells you why. |
-| **Settings** | Clock, Appearance, Background, Animation, Display and About pages (list below). Saved with **Apply** / **OK**; **Cancel** discards. |
-| **Performance** | Idle clock = zero repaints. Pre-rendered card artwork, dirty-rectangle painting, high-resolution frame pacing, no per-frame object creation, automatic quality reduction on slow machines. |
-| **DPI / multi-monitor** | Per-monitor DPI awareness (sharp on 125 %–200 % displays), one window per monitor, optional "primary only / selected monitor" with black cover for the others. |
-
-## Build
-
-1. Open `SaatClock.sln` in **Visual Studio 2019 / 2022** (needs the *.NET desktop development* workload and the .NET Framework 4.8 targeting pack).
-2. Select **Release | Any CPU** and build (`Ctrl+Shift+B`).
-3. A Release build produces `bin\Release\SaatClock.exe` **and** `bin\Release\SaatClock.scr` (the same program, copied by a post-build step).
-   `Build-SCR.bat` does the same copy by hand if you ever need it.
-
-Command line alternative: `msbuild SaatClock.sln /p:Configuration=Release`
-
-## Install
-
-1. Copy `SaatClock.scr` to a permanent folder.
-2. Right-click it and choose **Install** (or open *Settings → Personalization → Lock screen → Screen saver settings* and pick SaatClock).
-3. **Settings…** in that dialog opens the new settings window; **Preview** shows the clock live.
-
-To test without installing: `SaatClock.exe /s` (run), `SaatClock.exe /c` (settings).
-
-### Command line (unchanged)
-
-| Switch | Action |
-|---|---|
-| `/s` | run the screensaver (single instance per session) |
-| `/c` or `/c:HWND` | settings dialog (modal over the given window when a handle is passed) |
-| `/p HWND` or `/p:HWND` | preview inside the Screen Saver Settings dialog |
-| *(none)* | settings |
+| `SaatClock.exe /s` | Run the screensaver. |
+| `SaatClock.exe /c` | Open the settings window. |
+| `SaatClock.exe /c:HWND` | Open settings with the specified owner window handle. |
+| `SaatClock.exe /p HWND` | Show the preview inside the Windows Screen Saver Settings dialog. |
+| `SaatClock.exe /p:HWND` | Preview using the colon-form handle. |
+| `SaatClock.exe` | Open settings. |
 
 ## Settings reference
 
-* **Clock** – 12/24-hour, seconds, date, Persian/Gregorian calendar, size (40–160 %), digit spacing (0–200 %), position (3×3 grid).
-* **Appearance** – 8 themes + custom, digit colour, card colour, card corner radius.
-* **Background** – type, image file, display mode, image brightness, dark overlay on/off + opacity, solid colour, *Restore default black background*.
-* **Animation** – flip on/off, speed (50–250 %), smoothness: *Efficient* (30 fps), *Balanced* (60 fps), *Maximum* (display refresh rate clamped to 60–144 fps, highest rendering quality).
-* **Display** – all monitors / primary only / selected monitor, what other monitors do (black / untouched), hide cursor, wake sensitivity, overall brightness.
-* **About** – version, active window effect, developer details, clickable GitHub profile and email, interface language (Auto / English / فارسی), and restore all defaults.
+| Section | Options |
+|---|---|
+| **Clock** | 12/24-hour format, seconds, date, Persian/Gregorian calendar, size, digit spacing, and 3×3 screen-position grid. |
+| **Appearance** | Built-in themes, custom digit and card colours, and card corner radius. |
+| **Background** | Image or solid colour, image display mode, brightness, dark overlay, and opacity. |
+| **Animation** | Enable/disable flipping, animation speed, and smoothness/performance mode. |
+| **Display** | All displays, primary display, or selected display; handling of other displays; cursor and exit behaviour. |
+| **About** | Version, active window effect, developer details, GitHub and email links, interface language, and restore-defaults option. |
 
-Settings are stored in `HKEY_CURRENT_USER\Software\SaatClock`. Existing preferences from `HKEY_CURRENT_USER\Software\AquaClock` are still read; the next save writes them under the new SaatClock key.
+Settings are stored under:
 
-### Troubleshooting the glass effect
+```text
+HKEY_CURRENT_USER\Software\SaatClock
+```
 
-The settings window picks the best effect automatically: **Windows acrylic** (Windows 10 1803+ with transparency enabled) → **frosted glass** (own blurred desktop snapshot) → **solid**. If it looks wrong on your machine create the DWORD
-`HKEY_CURRENT_USER\Software\SaatClock\GlassPreference` = `1` acrylic, `2` frosted, `3` solid (`0` / missing = automatic). The *About* page shows which one is active.
+Preferences from earlier AquaClock versions are also read from:
+
+```text
+HKEY_CURRENT_USER\Software\AquaClock
+```
+
+When settings are saved, they are written to the SaatClock registry key.
+
+## Glass effect troubleshooting
+
+The settings window selects an available appearance effect automatically:
+
+1. Windows Acrylic.
+2. Frosted glass using a blurred desktop snapshot.
+3. Solid appearance.
+
+If you need to select an effect manually, create or edit the following DWORD value:
+
+```text
+HKEY_CURRENT_USER\Software\SaatClock\GlassPreference
+```
+
+| Value | Effect |
+|---:|---|
+| `0` or missing | Automatic selection |
+| `1` | Windows Acrylic |
+| `2` | Frosted glass |
+| `3` | Solid |
+
+The About page shows which effect is currently active.
+
+## Known limitations
+
+- WebP and HEIC images are not supported without an additional imaging component or library.
+- Animated GIF files display their first frame only.
+- Overall brightness is software image dimming; it does not control the physical monitor backlight.
+- The clock uses Bahnschrift SemiBold Condensed when available, with Segoe UI Semibold or Arial as fallbacks.
+
+## Testing status
+
+The maintenance changes listed for version 2.0.1 have been reviewed statically. Version 2.0.1 has **not yet been independently built and run on Windows as part of this review**. Earlier development notes refer to Mono-based rendering and stress tests, but those tests have not been independently repeated for this maintenance version.
+
+Before distributing a binary, please verify the following on a Windows machine:
+
+1. Build the solution in Visual Studio using **Release | Any CPU** and confirm that both `SaatClock.exe` and `SaatClock.scr` are produced.
+2. Test the Acrylic and frosted-glass fallback effects.
+3. Test `/p` preview inside Windows Screen Saver Settings.
+4. Test multi-monitor setups, including displays with different DPI scaling.
+5. Check animation smoothness and frame pacing on the target hardware.
+6. Confirm that background images load correctly and that missing or unsupported files are handled gracefully.
+
+Please report reproducible bugs through [GitHub Issues](https://github.com/ali-alizadeh-lab/SaatClock/issues).
+
+## Source structure
+
+```text
+Program.cs                    Application entry point and command-line parsing
+Native/                       Windows API declarations and wrappers
+Rendering/                    Clock rendering, layout, animation, timing, and images
+ScreenSaver/                  Screensaver windows, monitor handling, and preview host
+Settings/                     Settings model, persistence, and theme presets
+Ui/                           Settings interface, widgets, glass effects, and localization
+docs/preview/                 Project preview images
+```
 
 ## Developer
 
-**Ali Alizadeh**  
-GitHub: [ali-alizadeh-lab](https://github.com/ali-alizadeh-lab)  
-Email: [alializaaddeh@gmail.com](mailto:alializaaddeh@gmail.com)
+**Ali Alizadeh**
+
+- GitHub: [@ali-alizadeh-lab](https://github.com/ali-alizadeh-lab)
+- Email: [alializaaddeh@gmail.com](mailto:alializaaddeh@gmail.com)
+
+## Contributing
+
+Bug reports, suggestions, and improvements are welcome. Before opening an issue, please check whether it has already been reported. For code changes, consider opening a pull request with a clear description of the change and how it was tested.
 
 ## License
 
-SaatClock is open-source software released under the **MIT License**. You may use,
-copy, modify, and redistribute it, including for commercial purposes, provided
-you retain the copyright and license notice. The software is provided without
-warranty. See [LICENSE](LICENSE) for the full license text.
+SaatClock is released under the **MIT License**. You may use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, provided that the copyright and permission notice are included with substantial portions of the software.
+
+See [LICENSE](LICENSE) for the full license text.
 
 Copyright (c) 2026 Ali Alizadeh.
-
-## Source layout
-
-```
-Program.cs                    entry point, /s /c /p parsing
-Settings/                     ClockSettings (model), SettingsStore (registry + migration), ThemePresets
-Rendering/                    ClockRenderer (scene, flip drawing), ClockLayout, CardSprites (pre-rendered art),
-                              BackgroundLayer + ImageLoader, FlipMotion (easing), FrameScheduler + ClockEngine (timing),
-                              ClockDisplayControl (WinForms host), DateFormatter, FontResolver, Gfx
-ScreenSaver/                  ScreenSaverContext (monitors), ScreenSaverForm (per monitor), PreviewHostForm
-Ui/                           GlassWindow (alpha surface, DWM), GlassBackdrop (acrylic/frosted/solid), DibSurface,
-                              UiScene + Widgets + UiCanvas (window-less controls), SettingsScene (pages), SettingsForm, Loc
-Native/NativeMethods.cs       all P/Invoke in one place (every wrapper fails soft)
-```
-
-`ClockRenderer` knows nothing about windows; the screensaver, the preview pane and the live preview in the settings all use the same renderer.
-
-## Review of version 1 – what was wrong and what changed
-
-* The 16 ms WinForms `Timer` only fires on the ~15.6 ms system tick, so it ran at about 32 fps, and it **repainted the full screen forever**, even when nothing moved. → frame pacing thread with 1 ms timer resolution that runs only during a flip; idle wake-up once per second; dirty-rectangle invalidation.
-* Fonts, brushes, paths and strings were created for every digit on every frame. → everything is pre-rendered or cached; frame painting allocates nothing but text layout.
-* The "flip" was a vertical clip squeeze of text. → real perspective leaf (sliced projection) with shading and shadows.
-* No DPI manifest: blurry output on scaled displays and wrong monitor bounds. → `app.manifest` with per-monitor v2 awareness; windows are pinned to physical monitor bounds.
-* An invalid `/p` handle opened the settings dialog. → exits silently.
-* `/c:HWND` owner was ignored. → dialog is modal over the passed window.
-* The paint code read `DateTime.Now` in the paint handler; background and clock state could disagree within a frame. → time is sampled once per update step.
-* A theme silently changed the background colour. → theme and background are independent now (migrated for existing users).
-* Multi-monitor: no cover for unused monitors, no selection. → Display settings.
-* Settings form was Persian-only, fixed size, not DPI aware. → bilingual, DPI scaled, fits the working area.
-
-## Verification status
-
-The 2.0.1 maintenance changes were reviewed statically in this pass. This environment does not
-provide Windows or MSBuild, so this exact revision has **not** been compiled or run here. The
-original development notes record earlier Mono-based rendering and stress tests; those results
-have not been independently repeated for 2.0.1.
-
-Before publishing a release, please verify on Windows:
-
-1. Build **Release | Any CPU** in Visual Studio and confirm that both `SaatClock.exe` and
-   `SaatClock.scr` are produced.
-2. Acrylic and the frosted fallback, including the case where DWM acrylic is unavailable.
-3. Preview pane (`/p`) inside *Screen Saver Settings*.
-4. Multi-monitor and mixed-DPI setups.
-5. Frame pacing on the target hardware, especially with *Maximum* quality.
-
-## Limitations
-
-* Image formats are those GDI+ can decode: JPG, PNG, BMP, GIF (first frame only), TIFF. **WebP and HEIC are not supported** without adding Windows Imaging Component or a library.
-* "Overall brightness" is software dimming of the picture (as in version 1), not display backlight control.
-* The digit font is *Bahnschrift SemiBold Condensed* when installed (Windows 10 1709+), otherwise *Segoe UI Semibold* / *Arial*.
-* The flip artwork is an original design inspired by mechanical flip clocks; it is not a copy of any commercial product.
-* The Persian calendar uses .NET's `PersianCalendar` (33-year arithmetic rule), which matches the official calendar for current years.
