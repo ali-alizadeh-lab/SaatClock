@@ -1,4 +1,16 @@
 # SaatClock 2.0.1
+<!-- SaatClock download card: upload the SVG to docs/preview/download-button.svg first. -->
+<p align="center">
+  <a href="https://github.com/ali-alizadeh-lab/SaatClock/releases/download/v2.0.1/SaatClock-v2.0.1-Windows.zip">
+    <img src="docs/preview/download-button.svg" alt="Download SaatClock 2.0.1 for Windows" width="760">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ali-alizadeh-lab/SaatClock/releases/tag/v2.0.1">View release notes and checksums</a>
+  ·
+  <a href="README_FA.md">راهنمای فارسی</a>
+</p>
 
 A customizable flip-clock screensaver for Windows, featuring a mechanical-style flip animation, a glass-inspired settings interface, custom backgrounds, and Persian/Gregorian date support.
 
