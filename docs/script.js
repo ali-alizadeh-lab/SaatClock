@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
-$$('.dl').forEach(a=>a.href='https://github.com/ali-alizadeh-lab/SaatClock/releases/download/v2.0.1/SaatClock-v2.0.1-Windows.zip');
+$$('.dl').forEach(a=>a.href='https://github.com/ali-alizadeh-lab/SaatClock/releases/download/v2.0.3/SaatClock-Setup-2.0.3.exe');
 const clock=$('#clock'),half=(c,v)=>`<span class="h ${c}"><b>${v}</b></span>`,card=v=>half('u',v)+half('l',v);
 clock.innerHTML='<span class="d"></span><span class="d"></span><span class="sep">:</span><span class="d"></span><span class="d"></span>';
 const digits=$$('.d');
