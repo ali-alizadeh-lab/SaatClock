@@ -1,7 +1,7 @@
 // Edit this file only. Text is [English, فارسی]. [..] marks missing info.
 const SITE={
-name:['[Full Name]','[نام کامل]'],
-photo:'assets/portrait.jpg', // e.g. 'assets/portrait.jpg'
+name:['Ali Alizadeh','علی علیزاده'],
+photo:'assets/portrait.webp', // e.g. 'assets/portrait.jpg'
 shot:'',  // e.g. 'assets/saatclock.png'
 about:['I studied Water Science and Engineering and am now writing my MSc thesis in Water Resources Engineering and Management. I am drawn to complex water problems, and to combining hydrological modeling, agent-based modeling and data science to address real management questions. I enjoy interdisciplinary research, building specialised software, and hope to extend my work internationally.',
 'دانش‌آموخته علوم و مهندسی آب هستم و اکنون پایان‌نامه ارشدم را در مهندسی و مدیریت منابع آب می‌نویسم. به مسائل پیچیده آب و ترکیب مدل‌سازی هیدرولوژیکی، مدل‌سازی عامل‌بنیان و علوم داده برای حل مسائل واقعی مدیریت علاقه دارم. پژوهش میان‌رشته‌ای و ساخت ابزارهای تخصصی را دنبال می‌کنم و مایلم کارم را در سطح بین‌المللی گسترش دهم.'],
